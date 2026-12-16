@@ -38,6 +38,8 @@ dnf5 -y install \
     terra-bluez-obexd \
     terra-bluez-cups
 
+/ctx/chi_custom/install-terra-mesa
+
 # -- Version-lock patched packages --
 # Prevent dnf from overwriting Valve's patched Mesa and Xwayland.
 echo "==> Locking package versions..."

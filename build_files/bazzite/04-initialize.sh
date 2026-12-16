@@ -83,3 +83,5 @@ dnf5 -y config-manager setopt "*audinux*.exclude=kernel*"
 
 dnf5 -y config-manager \
     setopt "*staging*.exclude=scx-tools scx-scheds kf6-* mesa* mutter*"
+
+/ctx/chi_custom/configure-repositories

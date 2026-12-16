@@ -24,8 +24,16 @@ cp --archive --verbose --force \
 /ctx/bazzite/09-install-ujust-picker.sh
 /ctx/bazzite/10-configure-desktops.sh
 /ctx/bazzite/11-ublue-os-media-automount-udev.sh
+
+/ctx/chi_custom/install-extra
+if [[ "${BASE_IMAGE_NAME}" == "kinoite" ]]; then
+    /ctx/chi_custom/build-kwin-effects-better-blur-dx
+fi
+
 /ctx/bazzite/12-finalize.sh
 
 cp --archive --verbose --force \
     /tmp/system_files/overrides/* \
     /
+
+/ctx/chi_custom/install-overrides

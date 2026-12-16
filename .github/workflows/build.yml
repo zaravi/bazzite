@@ -77,7 +77,10 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Compute matrix
         id: matrix
-        run: echo "matrix=$(./build.py matrix)" >> "$GITHUB_OUTPUT"
+        run: |
+          # This fork currently builds only its supported NVIDIA Open target.
+          matrix="$(./build.py matrix | jq -c '.include |= map(select(.image == "bazzite-nvidia-open"))')"
+          echo "matrix=${matrix}" >> "$GITHUB_OUTPUT"
       - name: Generate version tag
         id: version
         run: |
